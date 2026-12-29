@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Dashboard &amp; Reports — LankaPOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e3c7b8afe5a61ddb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-brand': '#10B981',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'light-primary': '#006C49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#10B981',
+        'light-on-primary-container': '#003D27',
+        'light-secondary': '#376850',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1FAE5',
+        'light-on-secondary-container': '#064E3B',
+        'light-tertiary': '#0F766E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#134E4A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#34D399',
+        'light-shadow': '#0F172A',
+        'light-scrim': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-background pb-20 lg:pb-0">
+    <!-- Collapsible Left Sidebar (Desktop) -->
+    <aside id="pos-sidebar" class="hidden lg:flex lg:flex-col lg:justify-between lg:w-64 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant p-4 shrink-0 transition-all duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-3 overflow-hidden">
+            <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+            </div>
+            <div class="sidebar-label flex flex-col">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">LankaPOS</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Colombo Main</span>
+            </div>
+          </div>
+          <button id="sidebar-toggle" type="button" aria-label="Toggle sidebar" class="min-h-[44px] min-w-[44px] rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-1.5">
+          <a href="../fast-billing/FastBilling.html" class="min-h-[44px] px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface flex items-center gap-3 font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">point_of_sale</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">Fast Billing</span>
+          </a>
+          <a href="../inventory-stock/InventoryStock.html" class="min-h-[44px] px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface flex items-center gap-3 font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">Inventory</span>
+          </a>
+          <a href="../sales-history/SalesHistory.html" class="min-h-[44px] px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface flex items-center gap-3 font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">Sales History</span>
+          </a>
+          <a href="../daily-dashboard/DailyDashboard.html" aria-current="page" class="min-h-[44px] px-3 py-2.5 rounded-md bg-success-container text-on-success-container flex items-center gap-3 font-body text-label-lg">
+            <span class="material-symbols-outlined text-[22px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">Dashboard</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-light-outline-variant flex items-center gap-3 px-1">
+        <div class="w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        </div>
+        <div class="sidebar-label flex flex-col">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Kasun Perera</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-success">Shift Open</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 flex flex-col gap-6 p-4 lg:p-6 min-w-0">
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Daily Dashboard &amp; Reports</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Monday, 28 Dec 2026 · Colombo Main Store</p>
+        </div>
+      </header>
+
+      <!-- Top 4 KPI Summary Cards -->
+      <section aria-label="Daily key metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant">Today&#39;s Sales (Rs.)</h2>
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">payments</span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">Rs. 142,850</p>
+            <p data-design-text-token="label-sm" class="font-body text-label-sm text-success mt-0.5">+12.4% vs yesterday</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant">Estimated Profit (Rs.)</h2>
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">trending_up</span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">Rs. 31,420</p>
+            <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant mt-0.5">22.0% avg margin</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant">Total Bills</h2>
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">receipt</span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">84</p>
+            <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant mt-0.5">Avg Rs. 1,700 / bill</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant">Low Stock Alerts</h2>
+            <span class="material-symbols-outlined text-[22px] text-warning" aria-hidden="true">warning</span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warning tabular-nums">4 Items</p>
+            <p data-design-text-token="label-sm" class="font-body text-label-sm text-on-warning-container mt-0.5">1 out of stock</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Middle Row: Sales Bar Chart + Payment Method Breakdown -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+        <!-- Last 7 Days / Hourly Sales Bar Chart -->
+        <article class="lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4">
+          <header class="flex items-center justify-between gap-2">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Sales Trend (Last 7 Days)</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Daily gross revenue in LKR</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm px-2.5 py-1 rounded-full bg-success-container text-on-success-container">Peak: Today</span>
+          </header>
+
+          <div class="grid grid-cols-7 gap-2 sm:gap-4 items-end h-52 pt-4">
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">92k</span>
+              <div class="w-full max-w-[40px] h-[58%] rounded-t-sm bg-light-surface-container"></div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Tue</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">108k</span>
+              <div class="w-full max-w-[40px] h-[68%] rounded-t-sm bg-light-surface-container"></div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Wed</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">98k</span>
+              <div class="w-full max-w-[40px] h-[62%] rounded-t-sm bg-light-surface-container"></div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Thu</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">124k</span>
+              <div class="w-full max-w-[40px] h-[78%] rounded-t-sm bg-light-surface-container"></div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Fri</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">136k</span>
+              <div class="w-full max-w-[40px] h-[86%] rounded-t-sm bg-light-surface-container"></div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Sat</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">127k</span>
+              <div class="w-full max-w-[40px] h-[80%] rounded-t-sm bg-light-surface-container"></div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Sun</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">143k</span>
+              <div class="w-full max-w-[40px] h-[94%] rounded-t-sm bg-light-primary-container"></div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface">Mon</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Payment Method Breakdown Card -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4">
+          <header>
+            <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Payment Breakdown</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cash vs. Card vs. QR Pay</p>
+          </header>
+
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Cash (56%)</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">Rs. 79,996</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full w-[56%] rounded-full bg-light-primary-container"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Card (29%)</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">Rs. 41,426</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full w-[29%] rounded-full bg-light-primary"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">QR Pay (15%)</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">Rs. 21,428</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full w-[15%] rounded-full bg-light-tertiary"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant">Total Settled</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">Rs. 142,850</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Top Selling Items Today -->
+      <section class="flex flex-col gap-3">
+        <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Top Selling Items Today</h2>
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Product</span></th>
+                <th scope="col" class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">Units Sold</span></th>
+                <th scope="col" class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">Revenue (LKR)</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr class="hover:bg-light-surface-container-low/50">
+                <td class="px-4 py-3 font-body text-title-md text-light-on-surface"><span data-design-text-token="title-md">Samba Rice 5kg</span></td>
+                <td class="px-4 py-3 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">24</span></td>
+                <td class="px-4 py-3 font-body text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">Rs. 30,000</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low/50">
+                <td class="px-4 py-3 font-body text-title-md text-light-on-surface"><span data-design-text-token="title-md">Ceylon Milk Tea 400g</span></td>
+                <td class="px-4 py-3 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">38</span></td>
+                <td class="px-4 py-3 font-body text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">Rs. 17,100</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low/50">
+                <td class="px-4 py-3 font-body text-title-md text-light-on-surface"><span data-design-text-token="title-md">Wireless Earbuds</span></td>
+                <td class="px-4 py-3 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">4</span></td>
+                <td class="px-4 py-3 font-body text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">Rs. 15,800</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low/50">
+                <td class="px-4 py-3 font-body text-title-md text-light-on-surface"><span data-design-text-token="title-md">Iced Milo 180ml</span></td>
+                <td class="px-4 py-3 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">64</span></td>
+                <td class="px-4 py-3 font-body text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">Rs. 10,240</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sleek Bottom Navigation Bar (Mobile / Tablet) -->
+    <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-1.5 grid grid-cols-4 gap-1">
+      <a href="../fast-billing/FastBilling.html" class="min-h-[48px] rounded-md text-light-on-surface-variant flex flex-col items-center justify-center gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">point_of_sale</span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Billing</span>
+      </a>
+      <a href="../inventory-stock/InventoryStock.html" class="min-h-[48px] rounded-md text-light-on-surface-variant flex flex-col items-center justify-center gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Inventory</span>
+      </a>
+      <a href="../sales-history/SalesHistory.html" class="min-h-[48px] rounded-md text-light-on-surface-variant flex flex-col items-center justify-center gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">History</span>
+      </a>
+      <a href="../daily-dashboard/DailyDashboard.html" aria-current="page" class="min-h-[48px] rounded-md bg-success-container/70 text-on-success-container flex flex-col items-center justify-center gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Reports</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('pos-sidebar');
+      document.getElementById('sidebar-toggle').addEventListener('click', () => {
+        const collapsed = sidebar.classList.toggle('lg:w-20');
+        sidebar.classList.toggle('lg:w-64', !collapsed);
+        sidebar.querySelectorAll('.sidebar-label').forEach((el) => { el.hidden = collapsed; });
+      });
+    })();
+  </script>
+
+
+</body></html>

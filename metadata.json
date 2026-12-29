@@ -1,0 +1,6 @@
+{
+  "name": "LankaPOS",
+  "description": "Fast retail point-of-sale system with checkout, inventory management, 58mm thermal receipts, and daily sales reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
